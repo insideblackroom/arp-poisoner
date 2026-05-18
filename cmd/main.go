@@ -66,5 +66,17 @@ func runPoisoner(sigCh chan os.Signal) {
 		log.Printf(red(err))
 		return
 	}
+
+	routingTable, err := tables.NewRoutingTable()
+	if err != nil {
+		log.Printf(red("Failed to Retrieve Routing Table."))
+		log.Printf(red(err))
+		return
+	}
+
+	for _, r := range routingTable.Table {
+		fmt.Printf("%s dest=%s mask=%s gw=%s metric=%d\n", r.Iface, r.Destination, r.Mask, r.Gateway, r.Metric)
+	}
+
 	fmt.Println(arpTable)
 }
